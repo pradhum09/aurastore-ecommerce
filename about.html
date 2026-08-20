@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="AuraStore - Our story, mission, timeline, and the team making sustainable shopping possible." />
+  <title>About Us | AuraStore</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/custom.css">
+  <link rel="stylesheet" href="css/aboutus.css">
+</head>
+<body>
+
+  <!-- Navigation-->
+  <nav class="navbar navbar-expand-lg navbar-glass py-3">
+      <div class="container px-4 px-lg-5">
+          <a class="navbar-brand d-flex align-items-center" href="index.html">
+              <img src="assets/Amazon_icon.png" alt="AuraStore Logo" class="brand-logo-img" />
+              <span class="brand-gradient">AuraStore</span>
+          </a>
+          <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+              <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+              <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
+                  <li class="nav-item"><a class="nav-link nav-link-custom" href="index.html">Home</a></li>
+                  <li class="nav-item"><a class="nav-link nav-link-custom active" aria-current="page" href="about.html">About</a></li>
+                  <li class="nav-item dropdown">
+                      <a class="nav-link nav-link-custom dropdown-toggle" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Shop</a>
+                      <ul class="dropdown-menu border-0 shadow-lg" style="background: rgba(255,255,255,0.95); backdrop-filter: blur(8px);" aria-labelledby="navbarDropdown">
+                          <li><a class="dropdown-item py-2" href="index.html#products-section">All Products</a></li>
+                          <li><hr class="dropdown-divider opacity-50" /></li>
+                          <li><a class="dropdown-item py-2" href="index.html#products-section">Popular Items</a></li>
+                          <li><a class="dropdown-item py-2" href="index.html#products-section">New Arrivals</a></li>
+                      </ul>
+                  </li>
+              </ul>
+              <div class="d-flex align-items-center gap-3">
+                  <a class="btn-cart" href="cart.html">
+                      <i class="bi-cart-fill"></i>
+                      <span>Cart</span>
+                      <span class="badge bg-purple text-white ms-1 rounded-pill px-2 py-1" style="font-size: 0.75rem; background: hsl(var(--primary));" id="nav-cart-count">0</span>
+                  </a>
+              </div>
+          </div>
+      </div>
+  </nav>
+
+  <div class="container-narrow">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div style="flex:1">
+        <div class="badge"><i class="bi bi-shop-window"></i><span>About Us</span></div>
+        <h1 class="mt-3">We make sustainable shopping simple</h1>
+        <p>Design-forward, ethically made products — delivered fast. We combine quality materials, fair manufacturing, and clear pricing so you can shop with confidence.</p>
+        <div class="mt-4 d-flex gap-2">
+          <a class="btn btn-neon" href="index.html#products-section" role="button">Our Catalog</a>
+          <a class="btn btn-neon-outline" href="mailto:support@example.com">Contact Support</a>
+        </div>
+
+        <div class="small-logos mt-3">
+          <div>Free returns</div>
+          <div>Carbon neutral shipping</div>
+          <div>Secure payments</div>
+        </div>
+      </div>
+
+      <div class="hero-illus d-none d-md-flex">
+        <img src="https://picsum.photos/seed/about-hero/800/600" alt="hero" style="width:100%;height:100%;object-fit:cover;border-radius:10px">
+      </div>
+    </section>
+
+    <!-- Mission & Values -->
+    <section class="mt-4">
+      <div class="cards">
+        <div class="card-plain">
+          <h5>Our Mission</h5>
+          <p class="text-muted">To make high-quality, sustainable goods accessible to everyone while supporting transparent supply chains and fair wages.</p>
+        </div>
+
+        <div class="card-plain">
+          <h5>What We Do</h5>
+          <p class="text-muted">We design, curate, and deliver everyday essentials that last. Every product is evaluated for durability, material impact, and ethical production.</p>
+        </div>
+
+        <div class="card-plain">
+          <h5>How We Work</h5>
+          <p class="text-muted">Partnering with small manufacturers, performing regular factory audits, and reinvesting a portion of profits into community projects.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline / Story -->
+    <section class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot">2016</div>
+        <div>
+          <h6 style="margin:0;font-weight:700">Founded with a small batch</h6>
+          <div class="text-muted" style="margin-top:.35rem">We launched with 50 handcrafted products, selling at local markets to test designs and materials.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot">2019</div>
+        <div>
+          <h6 style="margin:0;font-weight:700">Scaled sustainably</h6>
+          <div class="text-muted" style="margin-top:.35rem">Introduced recycled materials and partnered with certified factories to scale while keeping impact low.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot">2023</div>
+        <div>
+          <h6 style="margin:0;font-weight:700">Community-first</h6>
+          <div class="text-muted" style="margin-top:.35rem">Launched a grants program for artisans and started carbon-neutral shipping across our main markets.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section class="team">
+      <div class="member">
+        <img src="https://picsum.photos/seed/team1/400/300" alt="Ava Thompson">
+        <div style="font-weight:700">Ava Thompson</div>
+        <div class="text-muted">Founder & CEO</div>
+      </div>
+
+      <div class="member">
+        <img src="https://picsum.photos/seed/team2/400/300" alt="Liam Chen">
+        <div style="font-weight:700">Liam Chen</div>
+        <div class="text-muted">Head of Product</div>
+      </div>
+
+      <div class="member">
+        <img src="https://picsum.photos/seed/team3/400/300" alt="Maya Singh">
+        <div style="font-weight:700">Maya Singh</div>
+        <div class="text-muted">Operations Lead</div>
+      </div>
+
+      <div class="member">
+        <img src="https://picsum.photos/seed/team4/400/300" alt="Noah Rivera">
+        <div style="font-weight:700">Noah Rivera</div>
+        <div class="text-muted">Customer Experience</div>
+      </div>
+    </section>
+
+    <!-- Values / Principles -->
+    <section class="mt-4">
+      <div class="d-flex gap-3 flex-wrap">
+        <div class="card-plain" style="flex:1;">
+          <h5>Transparency</h5>
+          <p class="text-muted">Clear sourcing, pricing breakdowns, and factory details for every product.</p>
+        </div>
+        <div class="card-plain" style="flex:1;">
+          <h5>Quality</h5>
+          <p class="text-muted">Durability tests and strict QA to reduce waste over time.</p>
+        </div>
+        <div class="card-plain" style="flex:1;">
+          <h5>Community</h5>
+          <p class="text-muted">Supporting artisans, fair wages, and local initiatives in production regions.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta mt-4">
+      <div>
+        <h2 style="font-weight:800;font-size:1.4rem">Join our sustainable journey</h2>
+        <div class="text-white-50" style="margin-top:.4rem">Sign up for updates, new releases, and member-only offers.</div>
+      </div>
+      <div class="d-flex gap-2 align-items-center">
+        <input type="email" placeholder="Your email" style="padding:.65rem 1rem;border-radius:10px;border:0;min-width:220px;">
+        <button class="btn" onclick="alert('Thank you for subscribing!');">Subscribe</button>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Footer-->
+  <footer class="footer-modern">
+      <div class="container px-4 px-lg-5">
+          <div class="row g-4 mb-5">
+              <div class="col-lg-4 col-md-6">
+                  <a href="index.html" class="d-flex align-items-center mb-3 text-decoration-none">
+                      <img src="assets/Amazon_icon.png" alt="AuraStore" class="brand-logo-img" style="height: 28px;" />
+                      <span class="brand-gradient fs-4">AuraStore</span>
+                  </a>
+                  <p class="text-muted small">Curating high-quality, eco-responsible essentials that align style with integrity.</p>
+                  <div class="mt-3">
+                      <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+                      <a href="#" class="social-icon"><i class="bi bi-twitter-x"></i></a>
+                      <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+                      <a href="#" class="social-icon"><i class="bi bi-github"></i></a>
+                  </div>
+              </div>
+              <div class="col-lg-2 col-md-6 col-6">
+                  <h6 class="fw-bold text-uppercase mb-3" style="font-size: 0.85rem; letter-spacing: 0.5px;">Shop</h6>
+                  <ul class="list-unstyled">
+                      <li><a href="index.html#products-section" class="footer-link">All Products</a></li>
+                      <li><a href="index.html#products-section" class="footer-link">Popular items</a></li>
+                      <li><a href="index.html#products-section" class="footer-link">New arrivals</a></li>
+                  </ul>
+              </div>
+              <div class="col-lg-2 col-md-6 col-6">
+                  <h6 class="fw-bold text-uppercase mb-3" style="font-size: 0.85rem; letter-spacing: 0.5px;">Company</h6>
+                  <ul class="list-unstyled">
+                      <li><a href="about.html" class="footer-link">About Us</a></li>
+                      <li><a href="#" class="footer-link">Sustainability</a></li>
+                      <li><a href="#" class="footer-link">Careers</a></li>
+                  </ul>
+              </div>
+              <div class="col-lg-4 col-md-6">
+                  <h6 class="fw-bold text-uppercase mb-3" style="font-size: 0.85rem; letter-spacing: 0.5px;">Newsletter</h6>
+                  <p class="text-muted small">Subscribe for design stories, product arrivals, and sales alerts.</p>
+                  <form class="d-flex" onsubmit="event.preventDefault(); alert('Subscribed! Thank you.');">
+                      <input class="newsletter-input" type="email" placeholder="Your email..." required />
+                      <button class="newsletter-btn" type="submit">Join</button>
+                  </form>
+              </div>
+          </div>
+          <div class="border-top pt-4 text-center">
+              <p class="text-muted small mb-0">&copy; 2026 AuraStore. Built beautifully for people who value sustainability and design.</p>
+          </div>
+      </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Global script for syncing cart state -->
+  <script src="js/scripts.js"></script>
+</body>
+</html>

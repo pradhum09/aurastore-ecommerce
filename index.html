@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="AuraStore - Experience premium sustainable shopping in style." />
+        <meta name="author" content="AuraStore" />
+        <title>AuraStore | Premium Sustainable Shopping</title>
+        <!-- Favicon-->
+        <link rel="icon" type="image/x-icon" href="assets/Amazon_icon.png" />
+        <!-- Bootstrap icons-->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+        <!-- Bootstrap CSS -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+        <!-- Global and Custom styles-->
+        <link href="css/custom.css" rel="stylesheet" />
+        <style>
+            .hero-split {
+                padding: 6rem 0;
+                position: relative;
+                overflow: hidden;
+            }
+            .hero-circle {
+                position: absolute;
+                width: 400px;
+                height: 400px;
+                border-radius: 50%;
+                background: linear-gradient(135deg, hsla(var(--primary), 0.15) 0%, hsla(var(--secondary), 0.15) 100%);
+                filter: blur(80px);
+                z-index: -1;
+            }
+            .hero-circle-1 { top: -100px; right: -50px; }
+            .hero-circle-2 { bottom: -100px; left: -50px; }
+
+            .hero-title {
+                font-size: 3.5rem;
+                font-weight: 800;
+                line-height: 1.15;
+                margin-bottom: 1.5rem;
+                color: #0f172a;
+            }
+            .hero-title span {
+                background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 100%);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+            .hero-subtitle {
+                font-size: 1.15rem;
+                color: #475569;
+                margin-bottom: 2rem;
+                max-width: 520px;
+            }
+
+            .hero-card {
+                position: relative;
+                transform: rotate(2deg);
+                transition: var(--transition-spring);
+            }
+            .hero-card:hover {
+                transform: rotate(0deg) scale(1.02);
+            }
+            .hero-card-badge {
+                position: absolute;
+                top: 15px;
+                right: 15px;
+                z-index: 10;
+            }
+
+            /* Product card styles */
+            .prod-card-img-wrap {
+                position: relative;
+                height: 260px;
+                overflow: hidden;
+                background: linear-gradient(135deg, #f3f4ff, #fff);
+                border-bottom: 1px solid var(--glass-border);
+            }
+            .prod-card-img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: var(--transition-smooth);
+            }
+            .card-glass:hover .prod-card-img {
+                transform: scale(1.08);
+            }
+            
+            .rating-stars {
+                color: #ffb703;
+                display: flex;
+                gap: 2px;
+            }
+
+            .card-glass-body {
+                padding: 1.5rem;
+            }
+
+            .price-tag {
+                font-size: 1.2rem;
+                font-weight: 700;
+                color: #0f172a;
+            }
+
+            .price-old-card {
+                text-decoration: line-through;
+                color: #94a3b8;
+                font-size: 0.95rem;
+                margin-right: 5px;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Toast Container -->
+        <div id="toast-container"></div>
+
+        <!-- Navigation-->
+        <nav class="navbar navbar-expand-lg navbar-glass py-3">
+            <div class="container px-4 px-lg-5">
+                <a class="navbar-brand d-flex align-items-center" href="index.html">
+                    <img src="assets/Amazon_icon.png" alt="AuraStore Logo" class="brand-logo-img" />
+                    <span class="brand-gradient">AuraStore</span>
+                </a>
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
+                        <li class="nav-item"><a class="nav-link nav-link-custom active" aria-current="page" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link nav-link-custom" href="about.html">About</a></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link nav-link-custom dropdown-toggle" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Shop</a>
+                            <ul class="dropdown-menu border-0 shadow-lg" style="background: rgba(255,255,255,0.95); backdrop-filter: blur(8px);" aria-labelledby="navbarDropdown">
+                                <li><a class="dropdown-item py-2" href="#products-section">All Products</a></li>
+                                <li><hr class="dropdown-divider opacity-50" /></li>
+                                <li><a class="dropdown-item py-2" href="#products-section">Popular Items</a></li>
+                                <li><a class="dropdown-item py-2" href="#products-section">New Arrivals</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="d-flex align-items-center gap-3">
+                        <a class="btn-cart" href="cart.html">
+                            <i class="bi-cart-fill"></i>
+                            <span>Cart</span>
+                            <span class="badge bg-purple text-white ms-1 rounded-pill px-2 py-1" style="font-size: 0.75rem; background: hsl(var(--primary));" id="nav-cart-count">0</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Header-->
+        <header class="hero-split">
+            <div class="hero-circle hero-circle-1"></div>
+            <div class="hero-circle hero-circle-2"></div>
+            <div class="container px-4 px-lg-5">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6">
+                        <div class="badge-custom badge-glow-primary mb-3 d-inline-block">New Season Trends</div>
+                        <h1 class="hero-title">Shop in <span>Ultimate Style</span> & Premium Comfort</h1>
+                        <p class="hero-subtitle">Discover a curated collection of sustainable, ethically crafted goods built to elevate your daily routine without compromising the planet.</p>
+                        <div class="d-flex flex-wrap gap-3">
+                            <a href="#products-section" class="btn-neon">Explore Products</a>
+                            <a href="about.html" class="btn-neon-outline">Our Story</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 d-none d-lg-block">
+                        <div class="card-glass hero-card shadow-lg mx-auto" style="max-width: 400px;">
+                            <span class="hero-card-badge badge bg-danger badge-custom animation-pulse">Hot Deal</span>
+                            <div class="prod-card-img-wrap">
+                                <img class="prod-card-img" src="assets/shopping.webp" alt="Featured Product" />
+                            </div>
+                            <div class="card-glass-body">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h5 class="fw-bold mb-0">Minimalist Essentials Bundle</h5>
+                                    <div class="rating-stars">
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-half"></i>
+                                    </div>
+                                </div>
+                                <p class="text-muted small mt-1 mb-3">Eco-friendly canvas, organic stitching, carbon-neutral design.</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="price-tag">$40.00 - $80.00</div>
+                                    <a class="btn btn-sm btn-neon" href="product.html">View Details</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Section-->
+        <section class="py-5" id="products-section">
+            <div class="container px-4 px-lg-5 mt-4">
+                <div class="text-center mb-5">
+                    <h2 class="fw-bold display-6">Trending Collections</h2>
+                    <p class="text-muted">Handpicked products with premium styling and sustainable origins.</p>
+                </div>
+                <div class="row gx-4 gx-lg-5 row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-xl-4 justify-content-center">
+                    <!-- Product 1 -->
+                    <div class="col mb-5">
+                        <div class="card-glass h-100 d-flex flex-column">
+                            <div class="prod-card-img-wrap">
+                                <img class="prod-card-img" src="assets/shopping.webp" alt="Fancy Product" />
+                            </div>
+                            <div class="card-glass-body d-flex flex-column flex-grow-1">
+                                <h5 class="fw-bold">Fancy Canvas Tote</h5>
+                                <div class="rating-stars mb-2">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                </div>
+                                <p class="small text-muted flex-grow-1">Elegant handmade details crafted from organic Portuguese cotton.</p>
+                                <div class="d-flex align-items-center justify-content-between mt-3">
+                                    <span class="price-tag">$40.00</span>
+                                    <a class="btn btn-sm btn-neon-outline" href="product.html">View Options</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product 2 -->
+                    <div class="col mb-5">
+                        <div class="card-glass h-100 d-flex flex-column">
+                            <div class="prod-card-img-wrap">
+                                <span class="badge bg-dark badge-custom position-absolute" style="top: 10px; right: 10px; z-index: 5;">Sale</span>
+                                <img class="prod-card-img" src="assets/2.webp" alt="Special Item" />
+                            </div>
+                            <div class="card-glass-body d-flex flex-column flex-grow-1">
+                                <h5 class="fw-bold">Modern Water Flask</h5>
+                                <div class="rating-stars mb-2">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                </div>
+                                <p class="small text-muted flex-grow-1">Double-walled vacuum insulated, retains cold for 24 hours.</p>
+                                <div class="d-flex align-items-center justify-content-between mt-3">
+                                    <div>
+                                        <span class="price-old-card">$20.00</span>
+                                        <span class="price-tag text-danger">$18.00</span>
+                                    </div>
+                                    <button class="btn btn-sm btn-neon add-to-cart-btn" data-id="flask" data-name="Modern Water Flask" data-price="18.00">Add to Cart</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product 3 -->
+                    <div class="col mb-5">
+                        <div class="card-glass h-100 d-flex flex-column">
+                            <div class="prod-card-img-wrap">
+                                <span class="badge bg-dark badge-custom position-absolute" style="top: 10px; right: 10px; z-index: 5;">Sale</span>
+                                <img class="prod-card-img" src="assets/2.webp" alt="Sale Item" />
+                            </div>
+                            <div class="card-glass-body d-flex flex-column flex-grow-1">
+                                <h5 class="fw-bold">Insulated Travel Mug</h5>
+                                <div class="rating-stars mb-2">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-half"></i>
+                                    <i class="bi bi-star"></i>
+                                </div>
+                                <p class="small text-muted flex-grow-1">Perfect for keeping your coffee piping hot during morning commutes.</p>
+                                <div class="d-flex align-items-center justify-content-between mt-3">
+                                    <div>
+                                        <span class="price-old-card">$50.00</span>
+                                        <span class="price-tag text-danger">$25.00</span>
+                                    </div>
+                                    <button class="btn btn-sm btn-neon add-to-cart-btn" data-id="travel-mug" data-name="Insulated Travel Mug" data-price="25.00">Add to Cart</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product 4 -->
+                    <div class="col mb-5">
+                        <div class="card-glass h-100 d-flex flex-column">
+                            <div class="prod-card-img-wrap">
+                                <img class="prod-card-img" src="assets/3.webp" alt="Popular Item" />
+                            </div>
+                            <div class="card-glass-body d-flex flex-column flex-grow-1">
+                                <h5 class="fw-bold">Eco Reusable Bag</h5>
+                                <div class="rating-stars mb-2">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                </div>
+                                <p class="small text-muted flex-grow-1">Lightweight, ultra-strong nylon folds into a tiny integrated pouch.</p>
+                                <div class="d-flex align-items-center justify-content-between mt-3">
+                                    <span class="price-tag">$40.00</span>
+                                    <button class="btn btn-sm btn-neon add-to-cart-btn" data-id="reusable-bag" data-name="Eco Reusable Bag" data-price="40.00">Add to Cart</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product 5 -->
+                    <div class="col mb-5">
+                        <div class="card-glass h-100 d-flex flex-column">
+                            <div class="prod-card-img-wrap">
+                                <span class="badge bg-dark badge-custom position-absolute" style="top: 10px; right: 10px; z-index: 5;">Sale</span>
+                                <img class="prod-card-img" src="assets/4.webp" alt="Sale Item" />
+                            </div>
+                            <div class="card-glass-body d-flex flex-column flex-grow-1">
+                                <h5 class="fw-bold">Canvas Mesh Pack</h5>
+                                <div class="rating-stars mb-2">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star"></i>
+                                    <i class="bi bi-star"></i>
+                                </div>
+                                <p class="small text-muted flex-grow-1">Breathable structure designed for groceries, beach days or gym gear.</p>
+                                <div class="d-flex align-items-center justify-content-between mt-3">
+                                    <div>
+                                        <span class="price-old-card">$50.00</span>
+                                        <span class="price-tag text-danger">$25.00</span>
+                                    </div>
+                                    <button class="btn btn-sm btn-neon add-to-cart-btn" data-id="mesh-pack" data-name="Canvas Mesh Pack" data-price="25.00">Add to Cart</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product 6 -->
+                    <div class="col mb-5">
+                        <div class="card-glass h-100 d-flex flex-column">
+                            <div class="prod-card-img-wrap">
+                                <img class="prod-card-img" src="assets/5.webp" alt="Fancy Product" />
+                            </div>
+                            <div class="card-glass-body d-flex flex-column flex-grow-1">
+                                <h5 class="fw-bold">Premium Denim Jacket</h5>
+                                <div class="rating-stars mb-2">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-half"></i>
+                                </div>
+                                <p class="small text-muted flex-grow-1">Heavyweight recycled denim, vintage wash, timeless style.</p>
+                                <div class="d-flex align-items-center justify-content-between mt-3">
+                                    <span class="price-tag">$120.00</span>
+                                    <a class="btn btn-sm btn-neon-outline" href="product.html">View Details</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product 7 -->
+                    <div class="col mb-5">
+                        <div class="card-glass h-100 d-flex flex-column">
+                            <div class="prod-card-img-wrap">
+                                <span class="badge bg-dark badge-custom position-absolute" style="top: 10px; right: 10px; z-index: 5;">Sale</span>
+                                <img class="prod-card-img" src="assets/6.webp" alt="Special Item" />
+                            </div>
+                            <div class="card-glass-body d-flex flex-column flex-grow-1">
+                                <h5 class="fw-bold">Cork Smart Wallet</h5>
+                                <div class="rating-stars mb-2">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                </div>
+                                <p class="small text-muted flex-grow-1">RFID blocking, sleek vertical storage, biodegradable cork leather.</p>
+                                <div class="d-flex align-items-center justify-content-between mt-3">
+                                    <div>
+                                        <span class="price-old-card">$20.00</span>
+                                        <span class="price-tag text-danger">$18.00</span>
+                                    </div>
+                                    <button class="btn btn-sm btn-neon add-to-cart-btn" data-id="cork-wallet" data-name="Cork Smart Wallet" data-price="18.00">Add to Cart</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product 8 -->
+                    <div class="col mb-5">
+                        <div class="card-glass h-100 d-flex flex-column">
+                            <div class="prod-card-img-wrap">
+                                <img class="prod-card-img" src="assets/7.webp" alt="Popular Item" />
+                            </div>
+                            <div class="card-glass-body d-flex flex-column flex-grow-1">
+                                <h5 class="fw-bold">Organic Cotton Beanie</h5>
+                                <div class="rating-stars mb-2">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-half"></i>
+                                </div>
+                                <p class="small text-muted flex-grow-1">Breathable rib knit beanie, dyed with non-toxic botanical colors.</p>
+                                <div class="d-flex align-items-center justify-content-between mt-3">
+                                    <span class="price-tag">$40.00</span>
+                                    <button class="btn btn-sm btn-neon add-to-cart-btn" data-id="beanie" data-name="Organic Cotton Beanie" data-price="40.00">Add to Cart</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer-->
+        <footer class="footer-modern">
+            <div class="container px-4 px-lg-5">
+                <div class="row g-4 mb-5">
+                    <div class="col-lg-4 col-md-6">
+                        <a href="index.html" class="d-flex align-items-center mb-3 text-decoration-none">
+                            <img src="assets/Amazon_icon.png" alt="AuraStore" class="brand-logo-img" style="height: 28px;" />
+                            <span class="brand-gradient fs-4">AuraStore</span>
+                        </a>
+                        <p class="text-muted small">Curating high-quality, eco-responsible essentials that align style with integrity.</p>
+                        <div class="mt-3">
+                            <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+                            <a href="#" class="social-icon"><i class="bi bi-twitter-x"></i></a>
+                            <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+                            <a href="#" class="social-icon"><i class="bi bi-github"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-6 col-6">
+                        <h6 class="fw-bold text-uppercase mb-3" style="font-size: 0.85rem; letter-spacing: 0.5px;">Shop</h6>
+                        <ul class="list-unstyled">
+                            <li><a href="#products-section" class="footer-link">All Products</a></li>
+                            <li><a href="#products-section" class="footer-link">Popular items</a></li>
+                            <li><a href="#products-section" class="footer-link">New arrivals</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-2 col-md-6 col-6">
+                        <h6 class="fw-bold text-uppercase mb-3" style="font-size: 0.85rem; letter-spacing: 0.5px;">Company</h6>
+                        <ul class="list-unstyled">
+                            <li><a href="about.html" class="footer-link">About Us</a></li>
+                            <li><a href="#" class="footer-link">Sustainability</a></li>
+                            <li><a href="#" class="footer-link">Careers</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <h6 class="fw-bold text-uppercase mb-3" style="font-size: 0.85rem; letter-spacing: 0.5px;">Newsletter</h6>
+                        <p class="text-muted small">Subscribe for design stories, product arrivals, and sales alerts.</p>
+                        <form class="d-flex" onsubmit="event.preventDefault(); alert('Subscribed! Thank you.');">
+                            <input class="newsletter-input" type="email" placeholder="Your email..." required />
+                            <button class="newsletter-btn" type="submit">Join</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="border-top pt-4 text-center">
+                    <p class="text-muted small mb-0">&copy; 2026 AuraStore. Built beautifully for people who value sustainability and design.</p>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Bootstrap core JS-->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+        <!-- Custom Scripts -->
+        <script src="js/scripts.js"></script>
+        <script>
+            // Add to cart click event handlers
+            document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = btn.getAttribute('data-id');
+                    const name = btn.getAttribute('data-name');
+                    const price = parseFloat(btn.getAttribute('data-price'));
+                    
+                    // Call global add cart helper in scripts.js
+                    if (typeof addToCartGlobal === 'function') {
+                        addToCartGlobal(id, name, price, 1);
+                    } else {
+                        // Fallback in case scripts.js not loaded or fails
+                        showToast(`Added ${name} to cart!`);
+                    }
+                });
+            });
+        </script>
+    </body>
+</html>

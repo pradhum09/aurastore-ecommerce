@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="AuraStore - Secure payment and checkout process." />
+  <title>Checkout | AuraStore</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/custom.css">
+  <link rel="stylesheet" href="css/checkout.css">
+</head>
+<body>
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- Navigation-->
+  <nav class="navbar navbar-expand-lg navbar-glass py-3">
+      <div class="container px-4 px-lg-5">
+          <a class="navbar-brand d-flex align-items-center" href="index.html">
+              <img src="assets/Amazon_icon.png" alt="AuraStore Logo" class="brand-logo-img" />
+              <span class="brand-gradient">AuraStore</span>
+          </a>
+          <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+              <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+              <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
+                  <li class="nav-item"><a class="nav-link nav-link-custom" href="index.html">Home</a></li>
+                  <li class="nav-item"><a class="nav-link nav-link-custom" href="about.html">About</a></li>
+                  <li class="nav-item dropdown">
+                      <a class="nav-link nav-link-custom dropdown-toggle" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Shop</a>
+                      <ul class="dropdown-menu border-0 shadow-lg" style="background: rgba(255,255,255,0.95); backdrop-filter: blur(8px);" aria-labelledby="navbarDropdown">
+                          <li><a class="dropdown-item py-2" href="index.html#products-section">All Products</a></li>
+                          <li><hr class="dropdown-divider opacity-50" /></li>
+                          <li><a class="dropdown-item py-2" href="index.html#products-section">Popular Items</a></li>
+                          <li><a class="dropdown-item py-2" href="index.html#products-section">New Arrivals</a></li>
+                      </ul>
+                  </li>
+              </ul>
+              <div class="d-flex align-items-center gap-3">
+                  <a class="btn-cart" href="cart.html">
+                      <i class="bi-cart-fill"></i>
+                      <span>Cart</span>
+                      <span class="badge bg-purple text-white ms-1 rounded-pill px-2 py-1" style="font-size: 0.75rem; background: hsl(var(--primary));" id="nav-cart-count">0</span>
+                  </a>
+              </div>
+          </div>
+      </div>
+  </nav>
+
+  <div class="checkout-wrap">
+    <div class="card checkout-card">
+      <div class="p-4 border-bottom" style="background: rgba(255,255,255,0.4)">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+          <div>
+            <h2 style="margin:0; font-weight:800; color: #1e1b4b; font-size: 1.6rem;">Checkout</h2>
+            <div class="text-muted small mt-1">Secure payment encryption active</div>
+          </div>
+          <div class="steps" aria-hidden="true">
+            <div class="step">Cart</div>
+            <i class="bi bi-chevron-right text-muted" style="font-size: 0.8rem;"></i>
+            <div class="step">Shipping</div>
+            <i class="bi bi-chevron-right text-muted" style="font-size: 0.8rem;"></i>
+            <div class="step">Payment</div>
+            <i class="bi bi-chevron-right text-muted" style="font-size: 0.8rem;"></i>
+            <div class="step inactive">Review</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="checkout-body">
+        <!-- Left: forms -->
+        <div>
+          <!-- Shipping -->
+          <div class="section-card">
+            <div class="section-title"><i class="bi bi-truck me-2" style="color: hsl(var(--primary));"></i>Shipping Details</div>
+            <form id="shippingForm" class="row g-3">
+              <div class="col-12 col-md-6">
+                <label class="form-label">First name</label>
+                <input class="form-control" placeholder="John" required>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label">Last name</label>
+                <input class="form-control" placeholder="Doe" required>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Street address</label>
+                <input class="form-control" placeholder="123 Main St, Apt 4B" required>
+              </div>
+              <div class="col-12 col-md-5">
+                <label class="form-label">City</label>
+                <input class="form-control" placeholder="New York" required>
+              </div>
+              <div class="col-12 col-md-4">
+                <label class="form-label">State / Province</label>
+                <input class="form-control" placeholder="NY" required>
+              </div>
+              <div class="col-12 col-md-3">
+                <label class="form-label">ZIP Code</label>
+                <input class="form-control" placeholder="10001" required>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label class="form-label">Email Address</label>
+                <input type="email" class="form-control" placeholder="john.doe@example.com" required>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label">Phone Number</label>
+                <input class="form-control" placeholder="(555) 123-4567" required>
+              </div>
+
+              <div class="col-12 mt-3">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="saveAddress" checked>
+                  <label class="form-check-label text-muted small" for="saveAddress">Save this address for future orders</label>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- Shipping method -->
+          <div class="section-card">
+            <div class="section-title"><i class="bi bi-box-seam me-2" style="color: hsl(var(--primary));"></i>Shipping Method</div>
+            <div class="d-flex gap-3 flex-column">
+              <label class="shipping-option selected d-flex align-items-center justify-content-between p-3" id="ship-std-label">
+                <div class="d-flex align-items-center">
+                  <input class="form-check-input me-3" type="radio" name="shippingMethod" id="ship-standard" checked>
+                  <div>
+                    <strong style="color:#1e1b4b;">Standard Delivery — Free</strong>
+                    <div class="text-muted small">Delivered in 3–7 business days</div>
+                  </div>
+                </div>
+                <div class="fw-bold" style="color: hsl(var(--primary-dark))">$0.00</div>
+              </label>
+
+              <label class="shipping-option d-flex align-items-center justify-content-between p-3" id="ship-exp-label">
+                <div class="d-flex align-items-center">
+                  <input class="form-check-input me-3" type="radio" name="shippingMethod" id="ship-express">
+                  <div>
+                    <strong style="color:#1e1b4b;">Express Delivery — $9.99</strong>
+                    <div class="text-muted small">Delivered in 1–2 business days</div>
+                  </div>
+                </div>
+                <div class="fw-bold" style="color: hsl(var(--primary-dark))">$9.99</div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Payment -->
+          <div class="section-card">
+            <div class="section-title"><i class="bi bi-credit-card me-2" style="color: hsl(var(--primary));"></i>Payment Details</div>
+
+            <!-- Virtual Credit Card Visual -->
+            <div class="card-visual-wrapper">
+              <div class="card-visual">
+                <div class="d-flex justify-content-between align-items-start">
+                  <div class="card-chip"></div>
+                  <div class="card-visual-logo"><i class="bi bi-wallet2 me-1"></i>AURA</div>
+                </div>
+                <div class="card-number-display" id="v-card-number">•••• •••• •••• ••••</div>
+                <div class="card-footer-info">
+                  <div>
+                    <div class="card-label-small">Card Holder</div>
+                    <div class="card-value-display" id="v-card-name">Your Name</div>
+                  </div>
+                  <div class="text-end">
+                    <div class="card-label-small">Expires</div>
+                    <div class="card-value-display" id="v-card-expiry">MM/YY</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <form id="paymentForm" class="row g-3">
+              <div class="col-12">
+                <label class="form-label">Cardholder Name</label>
+                <input class="form-control" id="cardNameInput" placeholder="John Doe" required>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Card Number</label>
+                <input class="form-control" id="cardNumberInput" placeholder="4000 1234 5678 9010" inputmode="numeric" maxlength="19" required>
+              </div>
+              <div class="col-6">
+                <label class="form-label">Expiry Date</label>
+                <input class="form-control" id="cardExpiryInput" placeholder="MM/YY" maxlength="5" required>
+              </div>
+              <div class="col-6">
+                <label class="form-label">CVC Security Code</label>
+                <input class="form-control" id="cardCvcInput" placeholder="123" maxlength="4" inputmode="numeric" required>
+              </div>
+
+              <div class="col-12 mt-3">
+                <div class="form-check">
+                  <input class="form-check-input" id="billingSame" type="checkbox" checked>
+                  <label class="form-check-label text-muted small" for="billingSame">Billing address same as shipping</label>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- Order notes -->
+          <div class="section-card">
+            <div class="section-title"><i class="bi bi-pencil-square me-2" style="color: hsl(var(--primary));"></i>Order Notes</div>
+            <textarea class="form-control" rows="3" placeholder="Add specific delivery instructions or notes for the carrier (optional)"></textarea>
+          </div>
+        </div>
+
+        <!-- Right: order summary -->
+        <aside>
+          <div class="summary">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 1.25rem;">
+              <div>
+                <h5 class="fw-bold mb-0" style="color: #1e1b4b;">Order Summary</h5>
+                <div class="text-muted small">Standard taxes computed</div>
+              </div>
+              <div class="badge bg-light text-dark border p-2" style="font-weight:700" id="summary-inv-code">#INV-2026</div>
+            </div>
+
+            <!-- Dynamically loaded order items -->
+            <div id="checkout-summary-items" style="max-height: 280px; overflow-y: auto;">
+              <!-- Items injected here -->
+            </div>
+
+            <div class="mt-4 pt-3 border-top text-muted small">
+              <div class="d-flex justify-content-between mb-2"><div>Subtotal</div><div id="summary-subtotal">$0.00</div></div>
+              <div class="d-flex justify-content-between mb-2"><div>Shipping</div><div id="summary-shipping">Free</div></div>
+              <div class="d-flex justify-content-between mb-3"><div>Estimated Tax (8%)</div><div id="summary-tax">$0.00</div></div>
+            </div>
+
+            <div class="total-row mb-3">
+              <div>Total</div>
+              <div id="summary-total" style="color: hsl(var(--primary-dark))">$0.00</div>
+            </div>
+
+            <div class="pay-actions">
+              <button class="primary-pay" id="placeOrderBtn"><i class="bi bi-lock-fill me-2"></i>Place Secure Order</button>
+              <button class="secondary-pay" id="paypalBtn"><i class="bi bi-paypal" style="color: #003087;"></i> Pay with PayPal</button>
+            </div>
+
+            <div class="mt-4 text-muted" style="font-size: 0.78rem; line-height: 1.4;">By placing your order, you agree to AuraStore's <a href="#" class="text-decoration-underline text-purple" style="color: hsl(var(--primary-dark));">terms of service</a> and <a href="#" class="text-decoration-underline text-purple" style="color: hsl(var(--primary-dark));">privacy policy</a>.</div>
+          </div>
+
+          <div class="section-card mt-3 text-muted small">
+            <div style="font-weight:700; margin-bottom:.5rem; color:#1e1b4b;"><i class="bi bi-question-circle me-1" style="color: hsl(var(--primary));"></i>Need assistance?</div>
+            <div>Chat with support at <a href="mailto:support@aurastore.com" style="color: hsl(var(--primary-dark));">support@aurastore.com</a> or phone <strong>(555) 123-4567</strong></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer-->
+  <footer class="footer-modern">
+      <div class="container px-4 px-lg-5">
+          <div class="row g-4 mb-5">
+              <div class="col-lg-4 col-md-6">
+                  <a href="/index.html" class="d-flex align-items-center mb-3 text-decoration-none">
+                      <img src="assets/Amazon_icon.png" alt="AuraStore" class="brand-logo-img" style="height: 28px;" />
+                      <span class="brand-gradient fs-4">AuraStore</span>
+                  </a>
+                  <p class="text-muted small">Curating high-quality, eco-responsible essentials that align style with integrity.</p>
+                  <div class="mt-3">
+                      <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+                      <a href="#" class="social-icon"><i class="bi bi-twitter-x"></i></a>
+                      <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+                      <a href="#" class="social-icon"><i class="bi bi-github"></i></a>
+                  </div>
+              </div>
+              <div class="col-lg-2 col-md-6 col-6">
+                  <h6 class="fw-bold text-uppercase mb-3" style="font-size: 0.85rem; letter-spacing: 0.5px;">Shop</h6>
+                  <ul class="list-unstyled">
+                      <li><a href="/index.html#products-section" class="footer-link">All Products</a></li>
+                      <li><a href="/index.html#products-section" class="footer-link">Popular items</a></li>
+                      <li><a href="/index.html#products-section" class="footer-link">New arrivals</a></li>
+                  </ul>
+              </div>
+              <div class="col-lg-2 col-md-6 col-6">
+                  <h6 class="fw-bold text-uppercase mb-3" style="font-size: 0.85rem; letter-spacing: 0.5px;">Company</h6>
+                  <ul class="list-unstyled">
+                      <li><a href="/about.html" class="footer-link">About Us</a></li>
+                      <li><a href="#" class="footer-link">Sustainability</a></li>
+                      <li><a href="#" class="footer-link">Careers</a></li>
+                  </ul>
+              </div>
+              <div class="col-lg-4 col-md-6">
+                  <h6 class="fw-bold text-uppercase mb-3" style="font-size: 0.85rem; letter-spacing: 0.5px;">Newsletter</h6>
+                  <p class="text-muted small">Subscribe for design stories, product arrivals, and sales alerts.</p>
+                  <form class="d-flex" onsubmit="event.preventDefault(); alert('Subscribed! Thank you.');">
+                      <input class="newsletter-input" type="email" placeholder="Your email..." required />
+                      <button class="newsletter-btn" type="submit">Join</button>
+                  </form>
+              </div>
+          </div>
+          <div class="border-top pt-4 text-center">
+              <p class="text-muted small mb-0">&copy; 2026 AuraStore. Built beautifully for people who value sustainability and design.</p>
+          </div>
+      </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Global script for syncing cart state -->
+  <script src="/js/scripts.js"></script>
+
+  <script>
+    // Load checkout details dynamically
+    let subtotal = 0;
+    let shipping = 0;
+
+    const DEFAULT_CART_ITEMS = [
+      { id: "canvas-tote", name: "Canvas Tote Bag", price: 29.99, qty: 1, meta: "Natural cotton • 35 × 40 cm", img: "https://picsum.photos/seed/p1/200/200" },
+      { id: "earbuds", name: "Wireless Earbuds", price: 49.50, qty: 2, meta: "Bluetooth 5.2 • 24h battery", img: "https://picsum.photos/seed/p2/200/200" },
+      { id: "mug", name: "Ceramic Mug", price: 12.75, qty: 1, meta: "12oz • Dishwasher safe", img: "https://picsum.photos/seed/p3/200/200" }
+    ];
+
+    function formatMoney(n) {
+      return '$' + n.toFixed(2);
+    }
+
+    function loadSummary() {
+      let cart = [];
+      try {
+        let storage = localStorage.getItem('aurastore_cart');
+        if (storage) {
+          cart = JSON.parse(storage);
+        }
+      } catch (e) {}
+
+      if (cart.length === 0) {
+        cart = DEFAULT_CART_ITEMS;
+      }
+
+      const container = document.getElementById('checkout-summary-items');
+      let html = '';
+      subtotal = 0;
+
+      cart.forEach(item => {
+        const cost = item.price * item.qty;
+        subtotal += cost;
+        
+        // Use default images if picsum fallback isn't populated
+        let img = item.img;
+        if (!img) {
+          if (item.id === "flask" || item.id === "travel-mug") img = "assets/2.webp";
+          else if (item.id === "reusable-bag") img = "assets/3.webp";
+          else if (item.id === "mesh-pack") img = "assets/4.webp";
+          else if (item.id === "cork-wallet") img = "assets/6.webp";
+          else if (item.id === "beanie") img = "assets/7.webp";
+          else img = "https://picsum.photos/seed/placeholder/200/200";
+        }
+
+        html += `
+          <div class="item">
+            <img src="${img}" alt="${item.name}">
+            <div style="flex:1">
+              <div style="font-weight:700; color: #1e1b4b;">${item.name}</div>
+              <div class="text-muted small">Qty ${item.qty}</div>
+            </div>
+            <div class="fw-bold">${formatMoney(cost)}</div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+      recalculateTotals();
+    }
+
+    function recalculateTotals() {
+      const standardRadio = document.getElementById('ship-standard');
+      if (standardRadio.checked) {
+        shipping = 0.00;
+        document.getElementById('summary-shipping').textContent = 'Free';
+        document.getElementById('ship-std-label').classList.add('selected');
+        document.getElementById('ship-exp-label').classList.remove('selected');
+      } else {
+        shipping = 9.99;
+        document.getElementById('summary-shipping').textContent = formatMoney(9.99);
+        document.getElementById('ship-exp-label').classList.add('selected');
+        document.getElementById('ship-std-label').classList.remove('selected');
+      }
+
+      const tax = subtotal * 0.08;
+      const total = subtotal + shipping + tax;
+
+      document.getElementById('summary-subtotal').textContent = formatMoney(subtotal);
+      document.getElementById('summary-tax').textContent = formatMoney(tax);
+      document.getElementById('summary-total').textContent = formatMoney(total);
+    }
+
+    // Attach shipping option events
+    document.getElementById('ship-standard').addEventListener('change', recalculateTotals);
+    document.getElementById('ship-express').addEventListener('change', recalculateTotals);
+
+    // Interactive credit card display logic
+    const cardName = document.getElementById('cardNameInput');
+    const cardNumber = document.getElementById('cardNumberInput');
+    const cardExpiry = document.getElementById('cardExpiryInput');
+    const cardCvc = document.getElementById('cardCvcInput');
+
+    const vName = document.getElementById('v-card-name');
+    const vNumber = document.getElementById('v-card-number');
+    const vExpiry = document.getElementById('v-card-expiry');
+
+    cardName.addEventListener('input', () => {
+      vName.textContent = cardName.value.trim() !== '' ? cardName.value : 'Your Name';
+    });
+
+    cardNumber.addEventListener('input', (e) => {
+      let val = cardNumber.value.replace(/\D/g, ''); // Numbers only
+      let formatted = '';
+      for (let i = 0; i < val.length; i++) {
+        if (i > 0 && i % 4 === 0) formatted += ' ';
+        formatted += val[i];
+      }
+      cardNumber.value = formatted;
+      vNumber.textContent = formatted !== '' ? formatted : '•••• •••• •••• ••••';
+    });
+
+    cardExpiry.addEventListener('input', (e) => {
+      let val = cardExpiry.value.replace(/\D/g, '');
+      if (val.length >= 2) {
+        cardExpiry.value = val.slice(0, 2) + '/' + val.slice(2, 4);
+      } else {
+        cardExpiry.value = val;
+      }
+      vExpiry.textContent = cardExpiry.value !== '' ? cardExpiry.value : 'MM/YY';
+    });
+
+    // Place Order validation and simulation
+    document.getElementById('placeOrderBtn').addEventListener('click', () => {
+      const shippingForm = document.getElementById('shippingForm');
+      if (!shippingForm.checkValidity()) {
+        shippingForm.reportValidity();
+        return;
+      }
+      const paymentForm = document.getElementById('paymentForm');
+      if (!paymentForm.checkValidity()) {
+        paymentForm.reportValidity();
+        return;
+      }
+      
+      // Successfully clear cart on purchase
+      localStorage.setItem('aurastore_cart', JSON.stringify([]));
+      updateNavCartCount();
+      
+      showToast("Order placed successfully! Redirecting...");
+      setTimeout(() => {
+        alert('Order complete! (Simulation Only). Your cart has been reset.');
+        window.location.href = '/index.html';
+      }, 1500);
+    });
+
+    document.getElementById('paypalBtn').addEventListener('click', () => {
+      showToast("Redirecting to PayPal...");
+      setTimeout(() => {
+        alert('Redirecting to PayPal simulation...');
+      }, 500);
+    });
+
+    // Load initial layout summary
+    loadSummary();
+  </script>
+</body>
+</html>

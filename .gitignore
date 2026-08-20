@@ -1,0 +1,22 @@
+# VS Code
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+
+# ZIP files
+*.zip
+
+# Node modules if added later
+node_modules/
+
+# Build files
+dist/
+build/  

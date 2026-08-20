@@ -1,0 +1,299 @@
+/* Checkout CSS - Aura Theme Overrides */
+
+.checkout-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 3rem 1rem 0 1rem;
+}
+
+.checkout-card {
+  border: 0;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--glass-shadow);
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.checkout-body {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 2rem;
+  padding: 2rem;
+}
+
+/* Steps indicator */
+.steps {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.step {
+  background: hsla(var(--primary), 0.1);
+  color: hsl(var(--primary-dark));
+  padding: 0.4rem 0.8rem;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.step.inactive {
+  background: rgba(148, 163, 184, 0.1);
+  color: #64748b;
+  font-weight: 600;
+}
+
+/* Section Card Container */
+.section-card {
+  background: #ffffff;
+  padding: 1.75rem;
+  border-radius: 20px;
+  border: 1px solid rgba(108, 92, 231, 0.08);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 1.5rem;
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: #1e1b4b;
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Form Styles */
+.form-label {
+  font-weight: 600;
+  color: #4b447a;
+  font-size: 0.9rem;
+  margin-bottom: 0.4rem;
+}
+
+.form-control, .form-select {
+  background: rgba(245, 243, 255, 0.5);
+  border: 1px solid rgba(108, 92, 231, 0.15);
+  padding: 0.65rem 1rem;
+  border-radius: 10px;
+  color: #1e1b4b;
+  transition: var(--transition-smooth);
+}
+
+.form-control:focus, .form-select:focus {
+  background: #ffffff;
+  border-color: hsl(var(--primary));
+  box-shadow: 0 0 0 4px hsla(var(--primary), 0.15);
+  outline: none;
+}
+
+/* Card Visual Graphic styling */
+.card-visual-wrapper {
+  perspective: 1000px;
+  margin-bottom: 2rem;
+}
+
+.card-visual {
+  background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 100%);
+  color: #fff;
+  border-radius: 16px;
+  padding: 1.5rem;
+  min-height: 180px;
+  box-shadow: 0 15px 30px hsla(var(--primary), 0.25);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition-spring);
+  transform-style: preserve-3d;
+}
+
+.card-visual:hover {
+  transform: rotateY(5deg) rotateX(5deg) scale(1.02);
+  box-shadow: 0 20px 40px hsla(var(--primary), 0.35);
+}
+
+.card-visual::before {
+  content: '';
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 150px;
+  height: 150px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.card-chip {
+  width: 45px;
+  height: 32px;
+  background: linear-gradient(135deg, #ffd700 0%, #ffa500 100%);
+  border-radius: 6px;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.4);
+}
+
+.card-visual-logo {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: -0.3px;
+  opacity: 0.9;
+}
+
+.card-number-display {
+  font-family: monospace;
+  font-size: 1.35rem;
+  letter-spacing: 2px;
+  word-spacing: 4px;
+  margin: 1.5rem 0;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.card-footer-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.card-label-small {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.8;
+  margin-bottom: 2px;
+}
+
+.card-value-display {
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* Shipping Method Selection Option */
+.shipping-option {
+  border-radius: 12px;
+  border: 1px solid rgba(108, 92, 231, 0.15);
+  padding: 1rem;
+  transition: var(--transition-smooth);
+  cursor: pointer;
+  background: rgba(245, 243, 255, 0.2);
+}
+
+.shipping-option:hover {
+  background: rgba(245, 243, 255, 0.6);
+  border-color: hsla(var(--primary), 0.3);
+}
+
+.shipping-option.selected {
+  background: hsla(var(--primary), 0.05);
+  border-color: hsl(var(--primary));
+  box-shadow: 0 4px 12px hsla(var(--primary), 0.05);
+}
+
+/* Order Summary Block (Right Column) */
+.summary {
+  padding: 1.5rem;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: var(--glass-shadow);
+  position: sticky;
+  top: 100px;
+}
+
+.summary .item {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-bottom: 1px dashed rgba(108, 92, 231, 0.15);
+}
+
+.summary .item:last-child {
+  border-bottom: 0;
+}
+
+.summary img {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: #1e1b4b;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(108, 92, 231, 0.15);
+}
+
+.pay-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.primary-pay {
+  background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary-dark)) 100%);
+  color: #fff;
+  border: 0;
+  padding: 0.85rem 1.5rem;
+  border-radius: 12px;
+  font-weight: 700;
+  box-shadow: 0 10px 25px -5px hsla(var(--primary), 0.3);
+  transition: var(--transition-spring);
+  width: 100%;
+}
+
+.primary-pay:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px -5px hsla(var(--primary), 0.5);
+}
+
+.secondary-pay {
+  border: 1px solid rgba(108, 92, 231, 0.2);
+  background: #ffffff;
+  padding: 0.75rem 1.25rem;
+  border-radius: 12px;
+  color: #4b447a;
+  font-weight: 600;
+  transition: var(--transition-smooth);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.secondary-pay:hover {
+  background: rgba(245, 243, 255, 0.5);
+  color: hsl(var(--primary-dark));
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+  .checkout-body { grid-template-columns: 1fr; }
+  .summary { position: relative; top: 0; margin-top: 1.5rem; }
+}
+
+@media (max-width: 520px) {
+  .summary img { width: 48px; height: 48px; }
+  .card-visual { min-height: 160px; padding: 1.2rem; }
+  .card-number-display { font-size: 1.15rem; margin: 1rem 0; }
+  .checkout-body { padding: 1rem; }
+}
